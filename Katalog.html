@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Cincin Elektronik | Turkcell & Superonline Bayi Katalog Rehberi</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --primary: #003399;
+      --primary-dark: #002266;
+      --accent: #ffc900;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+      --info-bg: #eff6ff;
+      --info-text: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.35;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    /* Açılış Pop-up (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      border: 1px solid #cbd5e1;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #991b1b, #b91c1c);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .modal-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .modal-body {
+      padding: 14px;
+      color: #1f2937;
+      font-size: 12.5px;
+      line-height: 1.5;
+      max-height: 68vh;
+      overflow-y: auto;
+    }
+
+    .modal-body p {
+      margin: 0 0 10px;
+    }
+
+    .modal-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-highlight {
+      background: #fef2f2;
+      border-left: 3px solid #dc2626;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: #7f1d1d;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .modal-footer {
+      padding: 10px 14px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-accept-btn {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-accept-btn:active {
+      background: var(--primary-dark);
+    }
+
+    /* Üst Başlık */
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 10px 10px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .header-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      color: #dbeafe;
+    }
+
+    .update-tag {
+      background: rgba(255, 201, 0, 0.18);
+      border: 1px solid rgba(255, 201, 0, 0.45);
+      color: #fef08a;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .legal-reopen-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .count-pill {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .main-tab {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 3px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(255,255,255,0.14);
+      color: #e5e7eb;
+      transition: all 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .main-tab.active {
+      background: var(--accent);
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .controls {
+      background: var(--surface);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 38px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0 10px;
+      font-size: 16px; /* iOS auto-zoom engelleyici */
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .clear-btn {
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Ağaç Yapısı (Tree Navigation) */
+    .tree-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .tree-root {
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .tree-level-1 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-left: 8px;
+      border-left: 2px solid #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .tree-level-2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-left: 14px;
+      border-left: 2px dashed #93c5fd;
+    }
+
+    .tree-chip {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1f2937;
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tree-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tree-chip.sub.active {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    .container {
+      padding: 8px 8px 24px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .group-header {
+      background: #fefce8;
+      border-bottom: 1px solid #fde047;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .group-header.switch-hdr {
+      background: #eef2ff;
+      border-bottom-color: #c7d2fe;
+    }
+
+    .group-header.hazirkart-hdr {
+      background: #fff7ed;
+      border-bottom-color: #fed7aa;
+    }
+
+    .group-header.internet-hdr {
+      background: #ecfeff;
+      border-bottom-color: #a5f3fc;
+    }
+
+    .group-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .channel-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    .critical-note {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-bottom: 1px solid var(--danger-border);
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .info-note {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-bottom: 1px solid #bfdbfe;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th {
+      background: #1e293b;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: left;
+      padding: 5px 6px;
+      text-transform: uppercase;
+    }
+
+    th.price-col, td.price-col {
+      text-align: right;
+      width: 82px;
+    }
+
+    td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    .pkg-name {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 11.5px;
+    }
+
+    .pkg-spec {
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .pkg-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .pkg-price {
+      font-weight: 800;
+      font-size: 11.5px;
+      color: var(--primary);
+      background: #fef9c3;
+      padding: 3px 5px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    .sms-btn {
+      margin-top: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sms-btn:active {
+      transform: scale(0.96);
+    }
+
+    .device-toggle {
+      width: 100%;
+      background: #f1f5f9;
+      border: none;
+      border-top: 1px solid var(--border);
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .device-list {
+      display: none;
+      padding: 8px 10px;
+      font-size: 10.5px;
+      color: #334155;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      line-height: 1.45;
+    }
+
+    .device-list.open {
+      display: block;
+    }
+
+    .footer-disclaimer {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .footer-disclaimer strong {
+      color: #0f172a;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+      font-weight: 600;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AÇILIŞ YASAL UYARI POP-UP -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">⚠️ YASAL UYARI & BAYİ BİLGİLENDİRME</div>
+        <span class="modal-badge">27 Kasım 2026</span>
+      </div>
+      <div class="modal-body">
+        <p class="modal-highlight">
+          Bu platform yalnızca <strong>Cincin Elektronik</strong> yetkili bayilerinin kurum içi saha bilgilendirme ve hızlı referans kullanımı amacıyla hazırlanmıştır; nihai tüketicilere/vatandaşlara yönelik bağlayıcı bir teklif niteliği taşımaz.
+        </p>
+        <p>
+          • Sayfadaki tarife, hız, kota, taahhüt ve fiyat bilgileri <strong>zaman zaman güncellenmektedir</strong>.<br />
+          • Operatör sistemlerindeki (POS / aktivasyon ekranları) anlık kampanya değişiklikleri, bölgesel koşullar veya olası yazım/aktarım farklılıklarından kaynaklanabilecek hiçbir uyuşmazlıktan sayfayı hazırlayan taraf sorumlu tutulamaz.<br />
+          • İşlem öncesinde güncel paket ve koşulların ilgili operatörün resmi bayi ekranlarından teyit edilmesi zorunludur.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-accept-btn" id="acceptLegalBtn">Okudum, Bayi Kullanım Şartlarını Kabul Ediyorum</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="title"><span class="badge-dot"></span> CİNCİN ELEKTRONİK KATALOG</div>
+      <div class="count-pill" id="totalCount">0 Paket</div>
+    </div>
+    <div class="header-subbar">
+      <span class="update-tag">📅 Son Güncelleme: 27 Kasım 2026</span>
+      <button class="legal-reopen-btn" id="openLegalBtn">⚖️ Yasal Uyarı</button>
+    </div>
+    <div class="main-tabs">
+      <button class="main-tab active" data-tab="faturali">FATURALI</button>
+      <button class="main-tab" data-tab="switch">SWITCH</button>
+      <button class="main-tab" data-tab="hazirkart">HAZIRKART</button>
+      <button class="main-tab" data-tab="internet">İNTERNET</button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="Paket, hız, GB, taahhüt veya koşul ara..." />
+      <button class="clear-btn" id="clearBtn">Temizle</button>
+    </div>
+    <div class="tree-box" id="treeContainer"></div>
+  </section>
+
+  <main class="container">
+    <div id="catalogContainer"></div>
+    <footer class="footer-disclaimer">
+      <strong>Yasal Uyarı (Cincin Elektronik Bayi Kullanımı İçindir):</strong> Bu sayfa nihai tüketicilere yönelik değildir; yalnızca bayi içi bilgilendirme amaçlı olup zaman zaman güncellenmektedir (Son Güncelleme: 27 Kasım 2026). Olası tarife, fiyat veya yazım farklılıklarından kaynaklı sorumluluk kabul edilmez; işlem öncesi resmi operatör bayi ekranları esas alınmalıdır.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Kopyalandı!</div>
+
+  <script>
+    const CATALOG_DATA = {
+      faturali: [
+        {
+          id: "f-ultra",
+          title: "5G ULTRA PAKETLERİ",
+          channelLabel: "YENİ TESİS - MNT - SWITCH",
+          channels: ["yeni-tesis", "mnt", "switch"],
+          items: [
+            { name: "5G ULTRA 3 GB", spec: "3 GB • 3000 DK • 250 SMS", price: "₺400,00" },
+            { name: "5G ULTRA 5 GB", spec: "5 GB • 3000 DK • 250 SMS", price: "₺450,00" },
+            { name: "5G ULTRA 10 GB", spec: "10 GB • 3000 DK • 250 SMS", price: "₺550,00" },
+            { name: "5G ULTRA 20 GB", spec: "20 GB • 3000 DK • 250 SMS", price: "₺700,00" },
+            { name: "5G ULTRA 30 GB", spec: "30 GB • 3000 DK • 250 SMS", price: "₺800,00" }
+          ]
+        },
+        {
+          id: "f-gnc",
+          title: "5G GNÇ AVANTAJ PAKETLERİ",
+          channelLabel: "YENİ TESİS - MNT",
+          channels: ["yeni-tesis", "mnt"],
+          items: [
+            { name: "5G GNÇ AVANTAJ 5 GB", spec: "5 GB • 1000 DK • 250 SMS", price: "₺400,00" },
+            { name: "5G GNÇ AVANTAJ 10 GB", spec: "10 GB • 1000 DK • 250 SMS", price: "₺450,00" },
+            { name: "5G GNÇ AVANTAJ 20 GB", spec: "20 GB • 1000 DK • 250 SMS", price: "₺550,00" },
+            { name: "5G GNÇ AVANTAJ 40 GB", spec: "40 GB • 1000 DK • 250 SMS", price: "₺800,00" },
+            { name: "5G GNÇ AVANTAJ 60 GB", spec: "60 GB • 2000 DK • 250 SMS", price: "₺950,00" },
+            { name: "5G GNÇ AVANTAJ 90 GB", spec: "90 GB • 2000 DK • 250 SMS", price: "₺1.050,00" },
+            { name: "5G ULTRA GNÇ 120 GB", spec: "120 GB • 2000 DK • 250 SMS", price: "₺1.200,00" }
+          ]
+        },
+        {
+          id: "f-65yas",
+          title: "65 YAŞ ÜZERİ TEKLİFLER",
+          channelLabel: "YENİ TESİS - MNT - SWITCH",
+          channels: ["yeni-tesis", "mnt", "switch"],
+          items: [
+            { name: "EMEKLİ 5000 DK", spec: "500 MB • 5000 DK • 1000 SMS", price: "₺300,00" },
+            { name: "5G EMEKLİ 2GB", spec: "2 GB • 3000 DK • 250 SMS", price: "₺340,00" },
+            { name: "5G EMEKLİ 5GB", spec: "5 GB • 3000 DK • 250 SMS", price: "₺400,00" },
+            { name: "5G EMEKLİ 10GB", spec: "10 GB • 3000 DK • 250 SMS", price: "₺450,00" },
+            { name: "5G EMEKLİ 20GB", spec: "20 GB • 3000 DK • 250 SMS", price: "₺550,00" },
+            { name: "5G EMEKLİ 30GB", spec: "30 GB • 3000 DK • 250 SMS", price: "₺660,00" }
+          ]
+        },
+        {
+          id: "f-ilkturkcell",
+          title: "İLK TURKCELL'İM TEKLİFLER",
+          channelLabel: "YENİ TESİS - MNT",
+          channels: ["yeni-tesis", "mnt"],
+          items: [
+            { name: "5G İLK TURKCELLİM 6 GB", spec: "6 GB • 500 DK • 500 SMS", price: "₺350,00" },
+            { name: "5G İLK TURKCELLİM 12 GB", spec: "12 GB • 500 DK • 500 SMS", price: "₺400,00" },
+            { name: "5G İLK TURKCELLİM 18 GB", spec: "18 GB • 1000 DK • 1000 SMS", price: "₺475,00" },
+            { name: "5G İLK TURKCELLİM 24 GB", spec: "24 GB • 1000 DK • 1000 SMS", price: "₺550,00" },
+            { name: "5G İLK TURKCELLİM 48 GB", spec: "48 GB • 1000 DK • 1000 SMS", price: "₺700,00" }
+          ]
+        },
+        {
+          id: "f-esneyen",
+          title: "ESNEYEN PAKET",
+          channelLabel: "YENİ TESİS - MNT - SWITCH",
+          channels: ["yeni-tesis", "mnt", "switch"],
+          items: [
+            { name: "BAŞLANGIÇ SEVİYESİ", spec: "5 GB • 1500 DK • 250 SMS", price: "₺430,00" },
+            { name: "1. ESNEME SEVİYESİ", spec: "10 GB • 1500 DK • 250 SMS", price: "₺510,00" },
+            { name: "2. ESNEME SEVİYESİ", spec: "15 GB • 1500 DK • 250 SMS", price: "₺590,00" },
+            { name: "3. ESNEME SEVİYESİ", spec: "20 GB • 1500 DK • 250 SMS", price: "₺670,00" },
+            { name: "4. ESNEME SEVİYESİ", spec: "25 GB • 1500 DK • 250 SMS", price: "₺750,00" },
+            { name: "5. ESNEME SEVİYESİ", spec: "30 GB • 1500 DK • 250 SMS", price: "₺830,00" },
+            { name: "6. ESNEME SEVİYESİ", spec: "40 GB • 1500 DK • 250 SMS", price: "₺910,00" },
+            { name: "7. ESNEME SEVİYESİ", spec: "50 GB • 1500 DK • 250 SMS", price: "₺990,00" }
+          ]
+        },
+        {
+          id: "f-emek",
+          title: "5G ULTRA EMEK PAKETLER",
+          channelLabel: "YENİ TESİS - MNT",
+          channels: ["yeni-tesis", "mnt"],
+          criticalNote: "Öğretmen, Sağlık Çalışanı ve Çiftçi, Taksi sürücüleri ve Ticari yük sürücülerine özel. *Taksiciler taksi şoförü kartı, Ticari yük sürücüleri SRC3 kartı (Uluslararası yük taşımacısı) ya da SRC4 kartını (Yurtiçi yurt taşımacısı) göstererek paketlerden yararlanabilecektir.",
+          items: [
+            { name: "5G ULTRA EMEK 5 GB", spec: "5 GB • 1500 DK • 250 SMS", price: "₺400,00" },
+            { name: "5G ULTRA EMEK 10 GB", spec: "10 GB • 1500 DK • 250 SMS", price: "₺450,00" },
+            { name: "5G ULTRA EMEK 20 GB", spec: "20 GB • 1500 DK • 250 SMS", price: "₺550,00" },
+            { name: "5G ULTRA EMEK 30 GB", spec: "30 GB • 1500 DK • 250 SMS", price: "₺660,00" }
+          ]
+        },
+        {
+          id: "f-cocuk",
+          title: "AKILLI ÇOCUK SAATİ TEKLİFLERİ",
+          channelLabel: "YENİ TESİS - MNT - SWITCH",
+          channels: ["yeni-tesis", "mnt", "switch"],
+          infoNote: "Akıllı Çocuk Saati Tarifesi, belirli marka ve model cihazlara sahip kullanıcılara sunulabilmektedir.",
+          deviceList: "Alcatel TCL Movetime MT30/MT40X/MT40SX/MT42X, TCL MOVETIME FAMILY WATCH MT48X, Alcatel Movetrack Pet Takip(MK20X), Bilicra Round, Bilicra One BLC 101, Vision (BLC 102), Connect, Bilicra Mini, Wiky S/Plus/3/3Plus/4/4Plus/4S/5S/WATCH 5E/Watch 5 Plus/WATCH 6S Akıllı Çocuk Saatleri, Reeder Kiddo, Kiddo 2, Concord G17, Dijikid 4,5G Akıllı çocuk saati, Dijikid DX Akıllı Çocuk Saati, Dijikid 4,5GPro, Elari Fixitime 3, 4 GR Akıllı Çocuk Saati, EOS TD-07S, Kallow Z216/ZPLUS/Z10/Z439/Z6, MI Amazfit A1950, Sentar V80, Piranha 9925/9930, Smart Baby Q12, Smartbell Q40/Q90/Q500/Q529/Q530/Q539/Q540/Q569/Q570/Q580/Q590/Q600, TRACKIMO TRKM002/TRKM003, Qfit Q4, UP! Akıllı Çocuk Saati, Ixtech XEE Kids, XEE KIDS 13, XEE KIDS 14, ZTE VM6200S/AD21, JIMI Wetrack 2, SMARTEST K9h, K15h, TORIMA Y92H/Y99C/Z6/Y95H/Y65, UZ Q25/Q28/S25/Q20, General Mobile Gm Buddy Akıllı Çocuk Saati, Xiaomi Mibro Watch Z3 Akıllı Çocuk Saati, Xiaomi Mibro P5 Akıllı Çocuk Saati, Xiaomi Mibro P6 Akıllı Çocuk Saati, Xiaomi Mibro Z5 Akıllı Çocuk Saati, Xiaomi Mibro Watch Phone S1, Havit KW11 4G Sim Kartlı Akıllı Çocuk Saati, Havit KW12 4G Sim Kartlı Akıllı Çocuk Saati, TCL Movetime MT46X Akıllı Çocuk Saati, X-LEVEL MILKY WATCH PRO 4G GPS, 360 BOTSLAB E3, PREO PWATCH T1, Slazenger SL0921585/TIGER KIDS PRIME, HARVOX HX KIDS 4G PRO/HX KIDS 4G MAX, Philips F1 Max Akıllı Çocuk Saati, Philips W200A/W2215A, BUFF KIDS PLAY/ADVENTURE, WELIO WWATCH JR ONE, WELIO JR. FUNNY, WELIO JR. ALLY, MIPO K3, WONLEX KT01/KT23/GW400S, TTEC KIDI PRO/KIDI LITE/KIDI, KTOOLS LEGENDIO, HAVIT KW15 GPS, Huawei Watch Kids X1",
+          items: [
+            { name: "AKILLI ÇOCUK TARİFESİ 1 GB", spec: "1 GB • 300 DK • 300 SMS", price: "₺105,00" },
+            { name: "AKILLI ÇOCUK TARİFESİ 2 GB", spec: "2 GB • 300 DK • 300 SMS", price: "₺115,00" },
+            { name: "AKILLI ÇOCUK TARİFESİ 5 GB", spec: "5 GB • 600 DK • 600 SMS", price: "₺145,00" }
+          ]
+        },
+        {
+          id: "f-rahat",
+          title: "RAHAT PAKETLER",
+          channelLabel: "YENİ TESİS - MNT",
+          channels: ["yeni-tesis", "mnt"],
+          items: [
+            { name: "RAHAT OL 2 GB", spec: "2 GB • 750 DK • 500 SMS", price: "₺320,00" },
+            { name: "RAHAT OL 4 GB", spec: "4 GB • 750 DK • 500 SMS", price: "₺351,00" },
+            { name: "RAHAT OL 9 GB", spec: "9 GB • 750 DK • 500 SMS", price: "₺441,00" },
+            { name: "RAHAT OL 14 GB", spec: "14 GB • 750 DK • 500 SMS", price: "₺531,00" },
+            { name: "RAHAT OL 18 GB", spec: "18 GB • 750 DK • 500 SMS", price: "₺601,00" }
+          ]
+        },
+        {
+          id: "f-data",
+          title: "DATA PAKETLERİ",
+          channelLabel: "MOBİL WIFI DATA",
+          channels: ["yeni-tesis", "mnt"],
+          infoNote: "20 GB paketinde aşım: Her 3 GB 15,54 TL (maks. 10 kez, sonra durur). 50–400 GB paketlerinde aşım: Her 5 GB 15,54 TL (maks. 10 kez, sonra durur).",
+          items: [
+            { name: "TURKCELL MOBİL WIFI 20 GB", spec: "20 GB Data • Aşımda 3 GB / 15,54 TL", price: "₺415,00" },
+            { name: "TURKCELL MOBİL WIFI 50 GB", spec: "50 GB Data • Aşımda 5 GB / 15,54 TL", price: "₺535,00" },
+            { name: "TURKCELL MOBİL WIFI 100 GB", spec: "100 GB Data • Aşımda 5 GB / 15,54 TL", price: "₺635,00" },
+            { name: "TURKCELL MOBİL WIFI 200 GB", spec: "200 GB Data • Aşımda 5 GB / 15,54 TL", price: "₺815,00" },
+            { name: "TURKCELL MOBİL WIFI 400 GB", spec: "400 GB Data • Aşımda 5 GB / 15,54 TL", price: "₺1.400,00" }
+          ]
+        },
+        {
+          id: "f-platinum",
+          title: "5G PLATINUM AVANTAJ PAKETLER",
+          channelLabel: "YENİ TESİS - MNT-SWITCH",
+          channels: ["yeni-tesis", "mnt", "switch"],
+          items: [
+            { name: "5G PLATINUM AVANTAJ 50 GB", spec: "50 GB • 5000 DK • 500 SMS", price: "₺950,00" },
+            { name: "5G PLATINUM AVANTAJ 60 GB", spec: "60 GB • 5000 DK • 500 SMS", price: "₺1.150,00" },
+            { name: "5G PLATINUM AVANTAJ 120 GB", spec: "120 GB • 5000 DK • 500 SMS", price: "₺1.450,00" },
+            { name: "5G PLATINUM AVANTAJ 240 GB", spec: "240 GB • 5000 DK • 500 SMS", price: "₺1.700,00" }
+          ]
+        }
+      ],
+      switch: [
+        {
+          id: "s-herkese",
+          title: "HERKESE AÇIK TEKLİFLER",
+          channelLabel: "FATURASIZDAN FATURALIYA GEÇİŞ",
+          items: [
+            { name: "5G ULTRA 3GB", spec: "3000 DK - 250 SMS - 3 GB", price: "₺400,00" },
+            { name: "5G ULTRA 5GB", spec: "3000 DK - 250 SMS - 5 GB", price: "₺450,00" },
+            { name: "5G ULTRA 10GB", spec: "3000 DK - 250 SMS - 10 GB", price: "₺550,00" },
+            { name: "5G ULTRA 20GB", spec: "3000 DK - 250 SMS - 20 GB", price: "₺700,00" },
+            { name: "5G ULTRA 30GB", spec: "3000 DK - 250 SMS - 30 GB", price: "₺800,00" },
+            { name: "5G PLATINUM AVANTAJ 50 GB", spec: "5000 DK - 500 SMS - 50 GB", price: "₺950,00" },
+            { name: "5G PLATINUM AVANTAJ 60 GB", spec: "5000 DK - 500 SMS - 60 GB", price: "₺1.150,00" },
+            { name: "5G PLATINUM AVANTAJ 120 GB", spec: "5000 DK - 500 SMS - 120 GB", price: "₺1.450,00" },
+            { name: "5G PLATINUM AVANTAJ 240 GB", spec: "5000 DK - 500 SMS - 240 GB", price: "₺1.700,00" }
+          ]
+        },
+        {
+          id: "s-65yas",
+          title: "65 YAŞ ÜZERİ TEKLİFLER",
+          channelLabel: "KULLANICI İLE YAPILMAZ",
+          criticalNote: "KRİTİK UYARI: KULLANICI İLE YAPILMAZ",
+          items: [
+            { name: "EMEKLİ 5000 DK", spec: "5000 DK - 1000 SMS - 500 MB", price: "₺300,00" },
+            { name: "5G EMEKLİ 2 GB", spec: "3000 DK - 250 SMS - 2 GB", price: "₺340,00" },
+            { name: "5G EMEKLİ 5 GB", spec: "3000 DK - 250 SMS - 5 GB", price: "₺400,00" },
+            { name: "5G EMEKLİ 10 GB", spec: "3000 DK - 250 SMS - 10 GB", price: "₺450,00" },
+            { name: "5G EMEKLİ 20 GB", spec: "3000 DK - 250 SMS - 20 GB", price: "₺550,00" },
+            { name: "5G EMEKLİ 30 GB", spec: "3000 DK - 250 SMS - 30 GB", price: "₺660,00" }
+          ]
+        },
+        {
+          id: "s-prestij-firsat",
+          title: "PRESTİJ FIRSAT TEKLİFLER",
+          channelLabel: "POS CİHAZINDA GÖRÜLMELİ",
+          criticalNote: "KRİTİK KOŞUL: POS CİHAZINDA GÖRÜLMELİ",
+          items: [
+            { name: "PRESTİJ FIRSAT 5 GB", spec: "1000 DK - 250 SMS - 5 GB", price: "₺400,00" },
+            { name: "PRESTİJ FIRSAT 10 GB", spec: "1000 DK - 250 SMS - 10 GB", price: "₺500,00" },
+            { name: "PRESTİJ FIRSAT 20 GB", spec: "1000 DK - 250 SMS - 20 GB", price: "₺620,00" },
+            { name: "PRESTİJ FIRSAT 30 GB", spec: "1000 DK - 250 SMS - 30 GB", price: "₺740,00" },
+            { name: "PRESTİJ FIRSAT 40 GB", spec: "1000 DK - 250 SMS - 40 GB", price: "₺860,00" },
+            { name: "PLATINUM PRESTİJ FIRSAT 60 GB", spec: "1000 DK - 250 SMS - 60 GB", price: "₺1.000,00" },
+            { name: "PLATINUM PRESTİJ FIRSAT 80 GB", spec: "1000 DK - 250 SMS - 80 GB", price: "₺1.100,00" }
+          ]
+        },
+        {
+          id: "s-bolstar",
+          title: "BOL STAR FIRSAT PAKETLER",
+          channelLabel: "FATURASIZDAN FATURALIYA GEÇİŞ",
+          items: [
+            { name: "Bol Star Fırsat 10 GB", spec: "1000 DK - 250 SMS - 10 GB", price: "₺400,00" },
+            { name: "Bol Star Fırsat 20 GB", spec: "1000 DK - 250 SMS - 20 GB", price: "₺500,00" },
+            { name: "Bol Star Fırsat 40 GB", spec: "1000 DK - 250 SMS - 40 GB", price: "₺650,00" },
+            { name: "Bol Star Fırsat 60 GB", spec: "1000 DK - 250 SMS - 60 GB", price: "₺750,00" }
+          ]
+        },
+        {
+          id: "s-prestij",
+          title: "PRESTİJ TEKLİFLER",
+          channelLabel: "90 GÜN HAZIRKARTLI OLMA KOŞULU",
+          criticalNote: "KRİTİK KOŞUL: 90 GÜN HAZIRKARTLI OLMA KOŞULU",
+          items: [
+            { name: "PRESTİJ 5000 DK", spec: "5000 DK - 250 SMS - 100 MB", price: "₺350,00" },
+            { name: "PRESTİJ 5 GB", spec: "1000 DK - 250 SMS - 5 GB", price: "₺440,00" },
+            { name: "PRESTİJ 10 GB", spec: "1000 DK - 250 SMS - 10 GB", price: "₺540,00" },
+            { name: "PRESTİJ 20 GB", spec: "1000 DK - 250 SMS - 20 GB", price: "₺660,00" },
+            { name: "PRESTİJ 30 GB", spec: "1000 DK - 250 SMS - 30 GB", price: "₺780,00" },
+            { name: "PRESTİJ 40 GB", spec: "1000 DK - 250 SMS - 40 GB", price: "₺900,00" },
+            { name: "PLATINUM PRESTİJ 60 GB", spec: "1000 DK - 250 SMS - 60 GB", price: "₺1.050,00" },
+            { name: "PLATINUM PRESTİJ 80 GB", spec: "1000 DK - 250 SMS - 80 GB", price: "₺1.200,00" }
+          ]
+        }
+      ],
+      hazirkart: [
+        {
+          id: "h-cepte",
+          title: "5G CEPTE FIRSAT PAKETLER (4 HAFTA)",
+          channelLabel: "SMS NO: 2200",
+          items: [
+            { name: "5G CEPTE FIRSAT 10", spec: "10 GB • 1000 DK • 250 SMS", price: "250,00 ₺", sms: "5GFIRSAT10" },
+            { name: "5G CEPTE FIRSAT 20", spec: "20 GB • 1000 DK • 250 SMS", price: "300,00 ₺", sms: "5GFIRSAT20" },
+            { name: "5G CEPTE FIRSAT 30", spec: "30 GB • 1000 DK • 250 SMS", price: "400,00 ₺", sms: "5GFIRSAT30" },
+            { name: "5G CEPTE FIRSAT 50", spec: "50 GB • 1000 DK • 250 SMS", price: "560,00 ₺", sms: "5GFIRSAT50" },
+            { name: "5G CEPTE FIRSAT 75", spec: "75 GB • 1000 DK • 250 SMS", price: "830,00 ₺", sms: "5GFIRSAT75" }
+          ]
+        },
+        {
+          id: "h-megastar",
+          title: "MEGA STAR PAKETLER",
+          channelLabel: "KULLANIM SÜRESİ: 3 AY • SMS: 2200",
+          items: [
+            { name: "5G MEGA STAR 30 GB PAKETİ", spec: "30 GB • 5000 DK • 1000 SMS (3 Ay)", price: "680,00 ₺", sms: "MEGASTAR30" },
+            { name: "5G MEGA STAR 50 GB PAKETİ", spec: "50 GB • 10.000 DK • 2000 SMS (3 Ay)", price: "870,00 ₺", sms: "MEGASTAR50" }
+          ]
+        },
+        {
+          id: "h-gnc",
+          title: "GNÇ FIRSAT PAKETLER (4 HAFTA)",
+          channelLabel: "SOSYAL MEDYA DAHİL • SMS: 2200",
+          items: [
+            { name: "GNÇ FIRSAT 10 GB", spec: "5 GB + 5 GB SM • 1000 DK • 500 SMS", price: "550,00 ₺", sms: "GNC FIRSAT 10GB" },
+            { name: "GNÇ FIRSAT 20 GB", spec: "10 GB + 10 GB SM • 1000 DK • 500 SMS", price: "700,00 ₺", sms: "GNC FIRSAT 20GB" },
+            { name: "GNÇ FIRSAT 30 GB", spec: "15 GB + 15 GB SM • 1000 DK • 500 SMS", price: "800,00 ₺", sms: "GNC FIRSAT 30GB" },
+            { name: "GNÇ FIRSAT 40 GB", spec: "20 GB + 20 GB SM • 1000 DK • 500 SMS", price: "900,00 ₺", sms: "GNC FIRSAT 40GB" },
+            { name: "GNÇ FIRSAT 50 GB", spec: "25 GB + 25 GB SM • 1000 DK • 500 SMS", price: "1.000,00 ₺", sms: "GNC FIRSAT 50GB" }
+          ]
+        },
+        {
+          id: "h-data",
+          title: "FATURASIZ DATA PAKETLERİ",
+          channelLabel: "MOBİL WIFI • SMS: 2200",
+          items: [
+            { name: "FATURASIZ MOBİL WİFİ 25 GB", spec: "25 GB • Kullanım Süresi: 3 AY", price: "450,00 ₺", sms: "3AYLIK 25GB" },
+            { name: "FATURASIZ MOBİL WİFİ FIRSAT 50 GB", spec: "50 GB • Kullanım Süresi: 1 AY", price: "550,00 ₺", sms: "MOBİL 50GB" },
+            { name: "FATURASIZ MOBİL WİFİ 100 GB", spec: "100 GB • Kullanım Süresi: 3 AY", price: "650,00 ₺", sms: "3AYLIK 100GB" },
+            { name: "FATURASIZ MOBİL WİFİ FIRSAT 200 GB", spec: "200 GB • Kullanım Süresi: 1 AY", price: "850,00 ₺", sms: "MOBİL 200GB" }
+          ]
+        },
+        {
+          id: "h-yenisatis",
+          title: "YENİ HAT AÇILIŞ HEDİYELERİ",
+          channelLabel: "AÇILIŞ TEKLİFLERİ",
+          items: [
+            {
+              name: "BOL GB TANIŞMA SETİ",
+              spec: "750 DK + 50 GB + 250 SMS • TL yükleme / paket alımlarında 90 gün boyunca aylık tek seferde 300 TL ve üstü yüklemelerde hatlarına o ay için +10 GB hediye edilir.",
+              price: "1.250,00 ₺"
+            },
+            {
+              name: "TURİST TANIŞMA PAKETİ (Tourist Welcome Pack)",
+              spec: "200 DK + 20 GB • Pasaport ile açılan yabancı müşterilerin hattı bu pakette açılacaktır. YKN ve TCKN ile açılan hatlara bu paket tanımlanmayacaktır.",
+              price: "1.800,00 ₺"
+            },
+            {
+              name: "AVANTAJ TURİST TANIŞMA SETİ",
+              spec: "PAKETSİZ • Pasaport ile açılan yabancı müşterilerin hattı bu pakette açılacaktır. YKN ve TCKN ile açılan hatlara bu paket tanımlanmayacaktır.",
+              price: "1.350,00 ₺"
+            }
+          ]
+        }
+      ],
+      internet: [
+        {
+          id: "i-fiber-tv",
+          title: "FİBER İNTERNET / TV",
+          branch: "fiber-tv",
+          channelLabel: "SUPERONLINE FİBER & TV+",
+          items: [
+            { name: "Fibere Bölgesel Giriş Paketleri 100 Mbps / 1000 Mbps ( Çankaya )", spec: "Kota: Limitsiz", meta: "12 Ay Taahhüt", price: "800 TL/Ay" },
+            { name: "Turkcell'lilere 1 ay Ücretsiz Fiberde Kampanyası 100 Mbps / 1000 Mbps", spec: "Kota: Limitsiz • İlk ay ücretsiz! Sonraki 11 ay 950 TL/Ay", meta: "12 Ay Taahhüt", price: "950 TL/Ay" },
+            { name: "2 Ay Ücretsiz Fiber 1000 Mbps Hız Fırsatı Kampanyası", spec: "Kota: Limitsiz • İlk 2 ay ücretsiz! Sonraki 12 ay 950 TL/Ay", meta: "14 Ay Taahhüt", price: "950 TL/Ay" },
+            { name: "2 Ay Ücretsiz TV+ Fırsat Kampanyası 1000 Mbps", spec: "Kota: Limitsiz • İlk 2 ay ücretsiz! Sonraki 12 ay 1100 TL/Ay", meta: "14 Ay Taahhüt", price: "1100 TL/Ay" },
+            { name: "Evinizin Artısı TV+ Kampanyası 100 Mbps", spec: "Kota: Limitsiz", meta: "12 Ay Taahhüt", price: "1050 TL/Ay" },
+            { name: "Evde TV+ Keyfi Kampanyası 100 Mbps", spec: "Kota: Limitsiz • İlk 6 ay 1050 TL/Ay • Sonraki 6 ay 1150 TL/Ay", meta: "12 Ay Taahhüt", price: "1050→1150" },
+            { name: "İlk 6 Ay Ücretsiz HBO Max ile Fiber TV+ Kampanyası 100 Mbps / 1000 Mbps ( Kutusuz )", spec: "Kota: Limitsiz • İlk 6 ay 1050 TL/Ay • Sonraki 6 ay 1150 TL/Ay", meta: "12 Ay Taahhüt", price: "1050→1150" },
+            { name: "TV+ ve Fiberde Fırsat Kampanyası 100 Mbps'ye kadar", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "1200 TL/Ay" }
+          ]
+        },
+        {
+          id: "i-kablo",
+          title: "KABLO İNTERNET",
+          branch: "fiber-tv",
+          channelLabel: "KABLO İNTERNET",
+          items: [
+            { name: "Taahhütsüz Kablo İnternet Hız Keyfi", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "750 TL/Ay" }
+          ]
+        },
+        {
+          id: "i-adsl-vdsl",
+          title: "ADSL / VDSL / KUTUSUZ TV",
+          branch: "tt-adsl-vdsl",
+          channelLabel: "YALIN ADSL / VDSL / KUTUSUZ TV",
+          items: [
+            { name: "Taahhütsüz Yalın ADSL Hız Keyfi 16 Mbps'ye kadar", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "950 TL/Ay" },
+            { name: "Taahhütsüz Yalın VDSL Hız Keyfi 100 Mbps'ye kadar", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "950 TL/Ay" },
+            { name: "TV+ ve Yalın VDSL Fırsat Kampanyası 100 Mbps'ye kadar ( Kutusuz )", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "1200 TL/Ay" }
+          ]
+        },
+        {
+          id: "i-sbox-5g-evinde",
+          title: "SUPERBOX 5G EVİNDE",
+          branch: "superbox",
+          channelLabel: "SUPERBOX 5G • 12 AY TAAHHÜT",
+          items: [
+            { name: "Superbox 5G Evinde Kampanyası", spec: "Kota: 250 GB", meta: "12 Ay Taahhüt", price: "790 TL/Ay" },
+            { name: "Superbox 5G Evinde Kampanyası", spec: "Kota: 500 GB", meta: "12 Ay Taahhüt", price: "900 TL/Ay" },
+            { name: "Superbox 5G Evinde Kampanyası", spec: "Kota: 1 TB", meta: "12 Ay Taahhüt", price: "1200TL/Ay" },
+            { name: "Superbox 5G Evinde Kampanyası", spec: "Kota: 2 TB", meta: "12 Ay Taahhüt", price: "1500TL/Ay" }
+          ]
+        },
+        {
+          id: "i-sbox-5g-yaninda",
+          title: "SUPERBOX 5G YANINDA",
+          branch: "superbox",
+          channelLabel: "SUPERBOX 5G YANINDA • 12 AY TAAHHÜT",
+          items: [
+            { name: "Superbox 5G Yanında Kampanyası", spec: "Kota: 150 GB", meta: "12 Ay Taahhüt", price: "1000TL/Ay" },
+            { name: "Superbox 5G Yanında Kampanyası", spec: "Kota: 250 GB", meta: "12 Ay Taahhüt", price: "1250TL/Ay" },
+            { name: "Superbox 5G Yanında Kampanyası", spec: "Kota: 500 GB", meta: "12 Ay Taahhüt", price: "1500TL/Ay" },
+            { name: "Superbox 5G Yanında Kampanyası", spec: "Kota: 1 TB", meta: "12 Ay Taahhüt", price: "2000TL/Ay" },
+            { name: "Superbox 5G Yanında Kampanyası", spec: "Kota: 2 TB", meta: "12 Ay Taahhüt", price: "3000TL/Ay" }
+          ]
+        },
+        {
+          id: "i-sbox-45g",
+          title: "SUPERBOX 4.5G HER YERDE",
+          branch: "superbox",
+          channelLabel: "SUPERBOX 4.5G • 12 AY TAAHHÜT",
+          items: [
+            { name: "Superbox Fırsat Kampanyası", spec: "Kota: 350 GB", meta: "12 Ay Taahhüt", price: "1000TL/Ay" },
+            { name: "Superbox Fırsat Kampanyası", spec: "Kota: 1 TB", meta: "12 Ay Taahhüt", price: "1500TL/Ay" }
+          ]
+        },
+        {
+          id: "i-tt-fiber",
+          title: "TT FİBER",
+          branch: "tt-adsl-vdsl",
+          channelLabel: "TAAHHÜTSÜZ TT FİBER",
+          items: [
+            { name: "Taahhütsüz Fiberde Süper Teklif 100 Mbps", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "950 TL/Ay" },
+            { name: "Taahhütsüz Fiberde Süper Teklif 200 Mbps", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "1100 TL/Ay" },
+            { name: "Taahhütsüz Fiberde Süper Teklif 500 Mbps", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "1350 TL/Ay" },
+            { name: "Taahhütsüz Fiberde Süper Teklif 1000 Mbps", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "1550 TL/Ay" }
+          ]
+        },
+        {
+          id: "i-yab-fiber",
+          title: "YABANCILARA FİBER",
+          branch: "yabancilar",
+          channelLabel: "YABANCILARA ÖZEL • 12 AY TAAHHÜT",
+          items: [
+            { name: "Yabancılara Fiber ile Hız Şöleni 100 Mbps", spec: "Kota: Limitsiz", meta: "12 Ay Taahhüt", price: "950 TL/Ay" },
+            { name: "Yabancılara Fiber ile Hız Şöleni 200 Mbps", spec: "Kota: Limitsiz", meta: "12 Ay Taahhüt", price: "1050 TL/Ay" },
+            { name: "Yabancılara Fiber ile Hız Şöleni 500 Mbps", spec: "Kota: Limitsiz", meta: "12 Ay Taahhüt", price: "1150 TL/Ay" },
+            { name: "Yabancılara Fiber ile Hız Şöleni 1000 Mbps", spec: "Kota: Limitsiz", meta: "12 Ay Taahhüt", price: "1250 TL/Ay" }
+          ]
+        },
+        {
+          id: "i-yab-tt-fiber",
+          title: "YABANCILARA TT FİBER",
+          branch: "yabancilar",
+          channelLabel: "YABANCILARA ÖZEL • TAAHHÜTSÜZ",
+          items: [
+            { name: "Yabancılara Taahhütsüz Fiberde Süper Teklif 100 Mbps", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "950 TL/Ay" },
+            { name: "Yabancılara Taahhütsüz Fiberde Süper Teklif 200 Mbps", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "1100 TL/Ay" },
+            { name: "Yabancılara Taahhütsüz Fiberde Süper Teklif 500 Mbps", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "1350 TL/Ay" },
+            { name: "Yabancılara Taahhütsüz Fiberde Süper Teklif 1000 Mbps", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "1550 TL/Ay" }
+          ]
+        },
+        {
+          id: "i-yab-adsl-vdsl",
+          title: "YABANCILARA ADSL / VDSL",
+          branch: "yabancilar",
+          channelLabel: "YABANCILARA ÖZEL • TAAHHÜTSÜZ",
+          items: [
+            { name: "Yabancılara Taahhütsüz Yalın ADSL Hız Keyfi Mbps'ye kadar", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "950 TL/Ay" },
+            { name: "Yabancılara Taahhütsüz Yalın VDSL Hız Keyfi 100 Mbps'ye kadar", spec: "Kota: Limitsiz", meta: "Taahhütsüz", price: "950 TL/Ay" }
+          ]
+        },
+        {
+          id: "i-yab-tv",
+          title: "YABANCILARA ÖZEL YANINDA TV",
+          branch: "yabancilar",
+          channelLabel: "YABANCILARA ÖZEL • 12 AY TAAHHÜT",
+          items: [
+            { name: "Yabancılara Özel Yanında TV+ Kampanyası", spec: "Kota: -", meta: "12 Ay Taahhüt", price: "180TL/Ay" }
+          ]
+        }
+      ]
+    };
+
+    let state = {
+      tab: "faturali",
+      channel: "all",
+      groupId: "all",
+      search: ""
+    };
+
+    const legalModal = document.getElementById("legalModal");
+    const acceptLegalBtn = document.getElementById("acceptLegalBtn");
+    const openLegalBtn = document.getElementById("openLegalBtn");
+    const treeContainer = document.getElementById("treeContainer");
+    const catalogContainer = document.getElementById("catalogContainer");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const totalCount = document.getElementById("totalCount");
+    const toast = document.getElementById("toast");
+
+    acceptLegalBtn.addEventListener("click", () => {
+      legalModal.classList.add("hidden");
+    });
+
+    openLegalBtn.addEventListener("click", () => {
+      legalModal.classList.remove("hidden");
+    });
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`Kopyalandı: ${text} -> 2200`));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`Kopyalandı: ${text} -> 2200`);
+      }
+    }
+
+    function getFilteredGroups() {
+      const q = state.search.trim().toLowerCase();
+      let groups = CATALOG_DATA[state.tab] || [];
+
+      if (state.tab === "faturali" && state.channel !== "all") {
+        groups = groups.filter(g => g.channels && g.channels.includes(state.channel));
+      }
+
+      if (state.tab === "internet" && state.channel !== "all") {
+        groups = groups.filter(g => g.branch === state.channel);
+      }
+
+      const availableGroups = groups;
+
+      if (state.groupId !== "all") {
+        groups = groups.filter(g => g.id === state.groupId);
+      }
+
+      if (q) {
+        groups = groups
+          .map(g => {
+            const groupMatch =
+              g.title.toLowerCase().includes(q) ||
+              (g.channelLabel && g.channelLabel.toLowerCase().includes(q)) ||
+              (g.criticalNote && g.criticalNote.toLowerCase().includes(q)) ||
+              (g.infoNote && g.infoNote.toLowerCase().includes(q));
+
+            if (groupMatch) return g;
+
+            const matchedItems = g.items.filter(
+              it =>
+                it.name.toLowerCase().includes(q) ||
+                it.spec.toLowerCase().includes(q) ||
+                (it.meta && it.meta.toLowerCase().includes(q)) ||
+                it.price.toLowerCase().includes(q) ||
+                (it.sms && it.sms.toLowerCase().includes(q))
+            );
+            return matchedItems.length ? { ...g, items: matchedItems } : null;
+          })
+          .filter(Boolean);
+      }
+
+      return { groups, availableGroups };
+    }
+
+    function renderTree(availableGroups) {
+      const rootTitles = {
+        faturali: "📂 Faturalı Kataloğu",
+        switch: "📂 Switch (Faturasızdan Geçiş)",
+        hazirkart: "📂 Ekim Hazırkart Kataloğu",
+        internet: "📂 İnternet / Superonline Kataloğu"
+      };
+
+      let html = `<div class="tree-root"><span>${rootTitles[state.tab]}</span></div>`;
+
+      if (state.tab === "faturali") {
+        html += `<div class="tree-level-1">
+          <button class="tree-chip ${state.channel === "all" ? "active" : ""}" onclick="setChannel('all')">├─ Tümü</button>
+          <button class="tree-chip ${state.channel === "yeni-tesis" ? "active" : ""}" onclick="setChannel('yeni-tesis')">├─ Yeni Tesis</button>
+          <button class="tree-chip ${state.channel === "mnt" ? "active" : ""}" onclick="setChannel('mnt')">└─ MNT</button>
+        </div>`;
+      }
+
+      if (state.tab === "internet") {
+        html += `<div class="tree-level-1">
+          <button class="tree-chip ${state.channel === "all" ? "active" : ""}" onclick="setChannel('all')">├─ Tümü</button>
+          <button class="tree-chip ${state.channel === "fiber-tv" ? "active" : ""}" onclick="setChannel('fiber-tv')">├─ Fiber / TV / Kablo</button>
+          <button class="tree-chip ${state.channel === "superbox" ? "active" : ""}" onclick="setChannel('superbox')">├─ Superbox</button>
+          <button class="tree-chip ${state.channel === "tt-adsl-vdsl" ? "active" : ""}" onclick="setChannel('tt-adsl-vdsl')">├─ TT Fiber / ADSL / VDSL</button>
+          <button class="tree-chip ${state.channel === "yabancilar" ? "active" : ""}" onclick="setChannel('yabancilar')">└─ Yabancılara Özel</button>
+        </div>`;
+      }
+
+      html += `<div class="tree-level-2">
+        <button class="tree-chip sub ${state.groupId === "all" ? "active" : ""}" onclick="setGroup('all')">Tüm Alt Başlıklar (${availableGroups.length})</button>
+        ${availableGroups
+          .map(
+            g => `<button class="tree-chip sub ${state.groupId === g.id ? "active" : ""}" onclick="setGroup('${g.id}')">└ ${g.title}</button>`
+          )
+          .join("")}
+      </div>`;
+
+      treeContainer.innerHTML = html;
+    }
+
+    function render() {
+      const { groups, availableGroups } = getFilteredGroups();
+      renderTree(availableGroups);
+
+      let count = 0;
+      groups.forEach(g => (count += g.items.length));
+      totalCount.textContent = `${count} Paket`;
+
+      if (!groups.length) {
+        catalogContainer.innerHTML = `<div class="empty-state">Aramanıza veya seçtiğiniz alt kırılıma uygun paket bulunamadı.</div>`;
+        return;
+      }
+
+      const hdrClass =
+        state.tab === "switch"
+          ? "switch-hdr"
+          : state.tab === "hazirkart"
+          ? "hazirkart-hdr"
+          : state.tab === "internet"
+          ? "internet-hdr"
+          : "";
+
+      catalogContainer.innerHTML = groups
+        .map(g => {
+          const rows = g.items
+            .map(
+              it => `
+              <tr>
+                <td>
+                  <div class="pkg-name">${it.name}</div>
+                  ${
+                    it.sms
+                      ? `<button class="sms-btn" onclick="copyText('${it.sms}')">📋 ${it.sms} → 2200</button>`
+                      : ""
+                  }
+                </td>
+                <td>
+                  <div class="pkg-spec">${it.spec}</div>
+                  ${it.meta ? `<div class="pkg-meta">${it.meta}</div>` : ""}
+                </td>
+                <td class="price-col"><span class="pkg-price">${it.price}</span></td>
+              </tr>`
+            )
+            .join("");
+
+          return `
+            <article class="group-card">
+              <div class="group-header ${hdrClass}">
+                <div class="group-title-row">
+                  <div class="group-title">${g.title}</div>
+                  <span class="channel-tag">${g.channelLabel}</span>
+                </div>
+              </div>
+              ${g.criticalNote ? `<div class="critical-note">⚠️ ${g.criticalNote}</div>` : ""}
+              ${g.infoNote ? `<div class="info-note">ℹ️ ${g.infoNote}</div>` : ""}
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 39%;">Paket / Kampanya</th>
+                    <th>Kota / İçerik / Taahhüt</th>
+                    <th class="price-col">Fiyat</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+              ${
+                g.deviceList
+                  ? `
+                  <button class="device-toggle" onclick="toggleDevices('${g.id}')">📱 Geçerli Akıllı Çocuk Saati Modellerini Göster / Gizle</button>
+                  <div class="device-list" id="dev-${g.id}">${g.deviceList}</div>
+                `
+                  : ""
+              }
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.setChannel = function (ch) {
+      state.channel = ch;
+      state.groupId = "all";
+      render();
+    };
+
+    window.setGroup = function (gid) {
+      state.groupId = gid;
+      render();
+    };
+
+    window.toggleDevices = function (gid) {
+      const el = document.getElementById(`dev-${gid}`);
+      if (el) el.classList.toggle("open");
+    };
+
+    document.querySelectorAll(".main-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        state.channel = "all";
+        state.groupId = "all";
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      state.search = "";
+      state.channel = "all";
+      state.groupId = "all";
+      searchInput.value = "";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
